@@ -32,15 +32,14 @@ Common-Basic [基础设施](./COMMON_BASIC_INFRASTRUCTURE.md) 模块提供了大
 
 | 模块           | 版本        | 功能                   |
 | -------------- | ----------- | ---------------------- |
-| common-boot    | 1.0-release | Spring Boot基础配置    |
-| common-admin   | 1.0-release | Admin管理功能          |
-| common-basic   | 1.0-release | 基础工具类             |
-| common-captcha | 1.0-release | 验证码功能             |
-| common-msg     | 1.0-release | 消息服务（邮件、短信） |
-| common-oss     | 1.0-release | 对象存储               |
-| common-pay     | 1.0-release | 支付相关               |
-| common-quartz  | 1.0-release | 定时任务               |
-| common-tools   | 1.0-release | 其他工具               |
+| kplus-common-boot    | 1.1.0 | Spring Boot基础配置    |
+| kplus-common-basic   | 1.1.0 | 基础工具类             |
+| kplus-common-captcha | 1.1.0 | 验证码功能             |
+| kplus-common-msg     | 1.1.0 | 消息服务（邮件、短信） |
+| kplus-common-oss     | 1.1.0 | 对象存储               |
+| kplus-common-pay     | 1.1.0 | 支付相关               |
+| kplus-common-quartz  | 1.1.0 | 定时任务               |
+| kplus-common-tools   | 1.1.0 | 其他工具               |
 
 ### Maven 依赖方式
 
@@ -51,50 +50,43 @@ Common-Basic [基础设施](./COMMON_BASIC_INFRASTRUCTURE.md) 模块提供了大
     <!-- 基础工具 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-basic</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-basic</artifactId>
+        <version>1.1.0</version>
     </dependency>
 
     <!-- Spring Boot 基础配置 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-boot</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-boot</artifactId>
+        <version>1.1.0</version>
     </dependency>
 
     <!-- 验证码 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-captcha</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-captcha</artifactId>
+        <version>1.1.0</version>
     </dependency>
 
     <!-- 消息服务 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-msg</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-msg</artifactId>
+        <version>1.1.0</version>
     </dependency>
 
     <!-- 对象存储 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-oss</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-oss</artifactId>
+        <version>1.1.0</version>
     </dependency>
 
     <!-- 定时任务 -->
     <dependency>
         <groupId>cn.kdaiy</groupId>
-        <artifactId>common-quartz</artifactId>
-        <version>1.0-release</version>
-    </dependency>
-
-    <!-- Admin管理 -->
-    <dependency>
-        <groupId>cn.kdaiy</groupId>
-        <artifactId>common-admin</artifactId>
-        <version>1.0-release</version>
+        <artifactId>kplus-common-quartz</artifactId>
+        <version>1.1.0</version>
     </dependency>
 </dependencies>
 ```

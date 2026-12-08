@@ -1,6 +1,6 @@
 # Common-Basic 基础设施清单
 
-> **开发原则：优先使用 common-basic 提供的现有基础设施，禁止重复造轮子**
+> **开发原则：优先使用 kplus-common-basic 提供的现有基础设施，禁止重复造轮子**
 
 ---
 
@@ -436,12 +436,12 @@ Long id = Seq.getId();
 
 ## 六、模块依赖
 
-使用 common-basic 基础设施需要在 `pom.xml` 中添加依赖：
+使用 kplus-common-basic 基础设施需要在 `pom.xml` 中添加依赖：
 
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-basic</artifactId>
+    <artifactId>kplus-common-basic</artifactId>
     <version>${project.version}</version>
 </dependency>
 ```

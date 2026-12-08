@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.kdaiy</groupId>
+        <artifactId>kplus-parent</artifactId>
+        <version>1.1.0</version>
+    </parent>
+    <name>kplus-common</name>
+    <artifactId>kplus-common</artifactId>
+    <packaging>pom</packaging>
+    <description>common通用工具</description>
+    <modules>
+        <module>kplus-common-basic</module>
+        <module>kplus-common-boot</module>
+        <module>kplus-common-captcha</module>
+        <module>kplus-common-pay</module>
+        <module>kplus-common-oss</module>
+        <module>kplus-common-msg</module>
+        <module>kplus-common-quartz</module>
+        <module>kplus-common-tools</module>
+    </modules>
+    
+    <dependencies>
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+            </plugin>
+            
+            <!-- 生成并发布 -sources.jar -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <phase>verify</phase> <!-- 绑定到 verify 阶段（在 deploy 前执行） -->
+                        <goals>
+                            <goal>jar-no-fork</goal> <!-- 生成源码包 -->
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -6,7 +6,7 @@
     <parent>
         <groupId>cn.kdaiy</groupId>
         <artifactId>kplus-parent</artifactId>
-        <version>1.0-release</version>
+        <version>1.1.0</version>
     </parent>
 
     <artifactId>kplus-futures</artifactId>
@@ -14,13 +14,6 @@
     <name>kplus-futures</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <common-boot.version>1.0-release</common-boot.version>
-        <common-msg.version>1.0-release</common-msg.version>
-        <common-captcha.version>1.0-release</common-captcha.version>
-        <common-quartz.version>1.0-release</common-quartz.version>
-        <common-tools.version>1.0-release</common-tools.version>
-        <common-oss.version>1.0-release</common-oss.version>
-        <common-admin.version>1.0-release</common-admin.version>
     </properties>
     
     <dependencies>
@@ -36,44 +29,32 @@
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-boot</artifactId>
-            <version>${common-boot.version}</version>
+            <artifactId>kplus-common-boot</artifactId>
         </dependency>
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-msg</artifactId>
-            <version>${common-msg.version}</version>
+            <artifactId>kplus-common-msg</artifactId>
         </dependency>
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-captcha</artifactId>
-            <version>${common-captcha.version}</version>
+            <artifactId>kplus-common-captcha</artifactId>
         </dependency>
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-quartz</artifactId>
-            <version>${common-quartz.version}</version>
+            <artifactId>kplus-common-quartz</artifactId>
         </dependency>
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-tools</artifactId>
-            <version>${common-tools.version}</version>
+            <artifactId>kplus-common-tools</artifactId>
         </dependency>
         
         <dependency>
             <groupId>cn.kdaiy</groupId>
-            <artifactId>common-oss</artifactId>
-            <version>${common-oss.version}</version>
-        </dependency>
-        
-        <dependency>
-            <groupId>cn.kdaiy</groupId>
-            <artifactId>common-admin</artifactId>
-            <version>${common-admin.version}</version>
+            <artifactId>kplus-common-oss</artifactId>
         </dependency>
     </dependencies>
 

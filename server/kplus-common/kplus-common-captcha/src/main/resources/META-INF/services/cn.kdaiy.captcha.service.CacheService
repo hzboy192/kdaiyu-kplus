@@ -1,0 +1,2 @@
+# 缓存实现类，在依赖的模块META-INF/services下添加当前文件并取消注释
+#cn.kdaiy.captcha.service.impl.MemCacheServiceImpl

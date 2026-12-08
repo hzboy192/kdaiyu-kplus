@@ -1,0 +1,18 @@
+# 复制为 application-dev.yaml 并填入本地开发配置
+# application-dev.yaml 已被 .gitignore 忽略，请勿提交
+postgrsql_server: localhost
+postgrsql_username: your_db_username
+postgrsql_password: your_db_password
+
+redis_host: 127.0.0.1
+redis_password: ""
+
+druid_login_username: admin
+druid_login_password: your_druid_password
+
+app_token_secret: your_token_secret
+
+minio_endpoint: http://localhost:9000
+minio_port: 9000
+minio_access_key: your_minio_access_key
+minio_secret_key: your_minio_secret_key

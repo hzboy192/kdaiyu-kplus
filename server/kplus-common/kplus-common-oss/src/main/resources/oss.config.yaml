@@ -1,0 +1,14 @@
+
+# 对象存储配置
+oss:
+  minio:
+    endpoint: ${minio_endpoint:http://localhost:9000}
+    port: ${minio_port:9000}
+    access-key: ${minio_access_key}
+    secret-key: ${minio_secret_key}
+    secure: false
+    bucket-name: commons
+    part-size: 10485760
+    prefix: kplus-admin
+    # 代理访问地址，为空时则使用endpoint，用在统一域名访问
+    proxy-url: ${app.site}/kplus

@@ -70,10 +70,10 @@
 - **常量/VO？** → [FRAMEWORK_BASIC.md](./FRAMEWORK_BASIC.md)
 - **工具类？** → [FRAMEWORK_UTILS.md](./FRAMEWORK_UTILS.md)
 - **模块功能？** → [FRAMEWORK_MODULES.md](./FRAMEWORK_MODULES.md)
-- **验证码模块？** → [FRAMEWORK_MODULES.md#common-captcha](./FRAMEWORK_MODULES.md#common-captcha)
-- **消息模块？** → [FRAMEWORK_MODULES.md#common-msg](./FRAMEWORK_MODULES.md#common-msg)
-- **存储模块？** → [FRAMEWORK_MODULES.md#common-oss](./FRAMEWORK_MODULES.md#common-oss)
-- **定时任务？** → [FRAMEWORK_MODULES.md#common-quartz](./FRAMEWORK_MODULES.md#common-quartz)
+- **验证码模块？** → [FRAMEWORK_MODULES.md#kplus-common-captcha](./FRAMEWORK_MODULES.md#kplus-common-captcha)
+- **消息模块？** → [FRAMEWORK_MODULES.md#kplus-common-msg](./FRAMEWORK_MODULES.md#kplus-common-msg)
+- **存储模块？** → [FRAMEWORK_MODULES.md#kplus-common-oss](./FRAMEWORK_MODULES.md#kplus-common-oss)
+- **定时任务？** → [FRAMEWORK_MODULES.md#kplus-common-quartz](./FRAMEWORK_MODULES.md#kplus-common-quartz)
 
 ## 动态读取方式
 

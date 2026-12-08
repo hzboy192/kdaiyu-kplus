@@ -1,0 +1,60 @@
+package cn.kdaiy.captcha.service.impl;
+
+import cn.kdaiy.captcha.service.CacheService;
+import cn.kdaiy.captcha.utils.CacheUtil;
+
+/**
+ * 内存缓存
+ * 对于分布式部署的应用，我们建议应用自己实现CaptchaCacheService，比如用Redis，参考service/spring-boot代码示例。
+ * 如果应用是单点的，也没有使用redis，那默认使用内存。
+ * 内存缓存只适合单节点部署的应用，否则验证码生产与验证在节点之间信息不同步，导致失败。
+ * 
+ * @author: nnd
+ * @date: 2024/10/9 14:59:04
+ * @version: v1.0
+ */
+public class MemCacheServiceImpl implements CacheService {
+
+    @Override
+    public void set(String key, String value, long expiresInSeconds) {
+        CacheUtil.set(key, value, expiresInSeconds);
+    }
+
+    @Override
+    public boolean exists(String key) {
+        return CacheUtil.exists(key);
+    }
+
+    @Override
+    public void delete(String key) {
+        CacheUtil.delete(key);
+    }
+
+    @Override
+    public String get(String key) {
+        return CacheUtil.get(key);
+    }
+
+    @Override
+    public Long increment(String key, long val) {
+        long ret;
+        String value = CacheUtil.get(key);
+        if (null == value) {
+            ret = val;
+        }else {
+            ret = Long.parseLong(value) + val;
+        }
+        CacheUtil.set(key,ret+"",0);
+        return ret;
+    }
+
+    @Override
+    public void setExpire(String key, long l) {
+        CacheUtil.setExpire(key, l);
+    }
+
+    @Override
+    public String type() {
+        return "local";
+    }
+}

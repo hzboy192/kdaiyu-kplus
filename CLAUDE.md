@@ -102,10 +102,10 @@ pnpm preview        # 预览构建结果
 
 ### 后端技术栈
 
-- **Java 8+** - 编程语言
+- **Java 17+** - 编程语言
 - **Spring Boot 2.7.18** - 应用框架
 - **Maven** - 项目构建工具
-- **MyBatis-Flex 1.11.3** - ORM 框架
+- **MyBatis-Flex 1.11.4** - ORM 框架
 - **PostgreSQL/MySQL** - 数据库
 - **Redis** - 缓存
 - **Spring Security + JWT** - 安全认证

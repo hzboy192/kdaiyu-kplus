@@ -5,8 +5,8 @@ source /etc/profile
 cd `dirname $0`
 
 WORK_DIR=$(pwd)
-# 模糊匹配程序，多个用空格隔开，eg: ls ./lib/common-*.jar ./lib/kdaiy-*.jar
-JAR_LIST=$(ls ./lib/kdaiy-admin-*.jar)
+# 模糊匹配程序，多个用空格隔开，eg: ls ./lib/common-*.jar ./lib/kplus-*.jar
+JAR_LIST=$(ls ./lib/kplus-admin-*.jar)
 # JVM参数
 JVM_OPTS="-Duser.timezone=Asia/Shanghai"
 # 应用参数

@@ -54,7 +54,7 @@ Kplus（口袋鱼）是一个面向交易学习者的期货模拟训练系统。
 | 技术 | 说明 |
 |------|------|
 | Spring Boot 2.7 | 后端框架 |
-| Java 8 | 运行环境 |
+| Java 17 | 运行环境 |
 | MyBatis-Flex | ORM 框架 |
 | PostgreSQL | 数据库 |
 | Hutool / FastJSON2 / Lombok | 工具与简化 |
@@ -81,7 +81,7 @@ kdaiy-kplus/
 
 - Node.js 18+
 - pnpm
-- JDK 8、Maven 3.6+
+- JDK 17、Maven 3.6+
 - PostgreSQL
 
 ### 安装与运行

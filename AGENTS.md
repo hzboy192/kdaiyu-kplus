@@ -44,7 +44,7 @@ read assets/docs/rules/INDEX.md
 |------|------|
 | 前端 | Vue 3 + Vite + Element Plus + klinecharts + Pinia |
 | 后端 | Spring Boot 2.7.18 + MyBatis-Flex + PostgreSQL |
-| Java | JDK 8 |
+| Java | JDK 17 |
 | Node | 18+ |
 
 ### 运行命令

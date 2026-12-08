@@ -17,7 +17,7 @@
 
 2. **Java 环境**
    ```bash
-   # 安装 JDK 8
+   # 安装 JDK 17
    java -version
    
    # 安装 Maven 3.6+

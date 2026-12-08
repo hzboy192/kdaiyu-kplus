@@ -1,0 +1,3 @@
+cn.kdaiy.captcha.service.impl.ClickWordServiceImpl
+#cn.kdaiy.captcha.service.impl.BlockPuzzleServiceImpl
+#cn.kdaiy.captcha.service.impl.RotatePuzzleServiceImpl

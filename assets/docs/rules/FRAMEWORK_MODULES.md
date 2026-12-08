@@ -1,24 +1,23 @@
 # 模块功能说明
 
-> kdaiy-parent 各公共模块的功能和使用方式
+> kplus-parent 各公共模块的功能和使用方式
 
 ## 模块概览
 
 | 模块           | 功能                          | 必要性       |
 | -------------- | ----------------------------- | ------------ |
-| common-basic   | 基础工具类、异常、VO、常量    | 必须         |
-| common-boot    | Spring Boot基础配置、安全认证 | 必须         |
-| common-admin   | Admin管理公共代码             | 业务模块需要 |
-| common-captcha | 验证码功能                    | 按需引入     |
-| common-msg     | 消息服务（邮件、短信）        | 按需引入     |
-| common-oss     | 对象存储（MinIO）             | 按需引入     |
-| common-quartz  | 定时任务调度                  | 按需引入     |
-| common-pay     | 支付相关                      | 按需引入     |
-| common-tools   | 其他工具（代码生成等）        | 按需引入     |
+| kplus-common-basic   | 基础工具类、异常、VO、常量    | 必须         |
+| kplus-common-boot    | Spring Boot基础配置、安全认证 | 必须         |
+| kplus-common-captcha | 验证码功能                    | 按需引入     |
+| kplus-common-msg     | 消息服务（邮件、短信）        | 按需引入     |
+| kplus-common-oss     | 对象存储（MinIO）             | 按需引入     |
+| kplus-common-quartz  | 定时任务调度                  | 按需引入     |
+| kplus-common-pay     | 支付相关                      | 按需引入     |
+| kplus-common-tools   | 其他工具（代码生成等）        | 按需引入     |
 
 ---
 
-## common-basic
+## kplus-common-basic
 
 ### 模块定位
 
@@ -32,20 +31,20 @@
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-basic</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-basic</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-boot
+## kplus-common-boot
 
 ### 模块定位
 
 Spring Boot核心配置模块，包含安全认证、配置管理、拦截器等。
 
-> **工具类：** [FRAMEWORK_UTILS.md](./FRAMEWORK_UTILS.md#common-boot-工具类) - SecurityUtils、ServletUtils等
+> **工具类：** [FRAMEWORK_UTILS.md](./FRAMEWORK_UTILS.md#kplus-common-boot-工具类) - SecurityUtils、ServletUtils等
 
 ### 核心配置类
 
@@ -88,51 +87,14 @@ public class UserController extends BaseController {
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-boot</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-boot</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-admin
-
-### 模块定位
-
-后台管理公共代码，包含用户、角色、菜单、日志等管理功能。
-
-### 核心功能
-
-#### 1. Service层
-
-| Service              | 功能         |
-| -------------------- | ------------ |
-| SysUserOnlineService | 用户在线管理 |
-
-#### 2. Controller层
-
-| Controller | 功能                               |
-| ---------- | ---------------------------------- |
-| sys/\*     | 系统管理接口（用户、角色、菜单等） |
-| monitor/\* | 监控接口（在线用户、服务器信息等） |
-
-#### 3. Domain层
-
-包含用户、角色、菜单、日志等实体对象。
-
-### Maven依赖
-
-```xml
-<dependency>
-    <groupId>cn.kdaiy</groupId>
-    <artifactId>common-admin</artifactId>
-    <version>1.0-release</version>
-</dependency>
-```
-
----
-
-## common-captcha
+## kplus-common-captcha
 
 ### 模块定位
 
@@ -322,14 +284,14 @@ boolean verified = captchaService.verification(vo);
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-captcha</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-captcha</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-msg
+## kplus-common-msg
 
 ### 模块定位
 
@@ -415,14 +377,14 @@ msgService.sendMessage(msg);
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-msg</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-msg</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-oss
+## kplus-common-oss
 
 ### 模块定位
 
@@ -502,14 +464,14 @@ storageService.removeFile("bucket", "objectName");
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-oss</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-oss</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-quartz
+## kplus-common-quartz
 
 ### 模块定位
 
@@ -659,14 +621,14 @@ Date nextTime = CronUtils.getNextExecution("0/5 * * * * ?");
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-quartz</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-quartz</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-pay
+## kplus-common-pay
 
 ### 模块定位
 
@@ -677,14 +639,14 @@ Date nextTime = CronUtils.getNextExecution("0/5 * * * * ?");
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-pay</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-pay</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
 ---
 
-## common-tools
+## kplus-common-tools
 
 ### 模块定位
 
@@ -695,8 +657,8 @@ Date nextTime = CronUtils.getNextExecution("0/5 * * * * ?");
 ```xml
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-tools</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-tools</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
@@ -710,30 +672,31 @@ Date nextTime = CronUtils.getNextExecution("0/5 * * * * ?");
 <!-- 必须引入 -->
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-basic</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-basic</artifactId>
+    <version>1.1.0</version>
 </dependency>
 <dependency>
     <groupId>cn.kdaiy</groupId>
-    <artifactId>common-boot</artifactId>
-    <version>1.0-release</version>
+    <artifactId>kplus-common-boot</artifactId>
+    <version>1.1.0</version>
 </dependency>
 ```
 
-### 标准依赖（带管理功能）
+### 标准依赖
 
 ```xml
 <!-- 必须 -->
-common-basic
-common-boot
-common-admin
+kplus-common-basic
+kplus-common-boot
 
 <!-- 按需 -->
-common-captcha  <!-- 验证码 -->
-common-msg      <!-- 邮件/短信 -->
-common-oss      <!-- 文件存储 -->
-common-quartz   <!-- 定时任务 -->
+kplus-common-captcha  <!-- 验证码 -->
+kplus-common-msg      <!-- 邮件/短信 -->
+kplus-common-oss      <!-- 文件存储 -->
+kplus-common-quartz   <!-- 定时任务 -->
 ```
+
+> 管理后台相关功能（用户、角色、菜单、日志等）已合并到 `kplus-admin` 模块，公共模块不再提供 `common-admin`。
 
 ---
 

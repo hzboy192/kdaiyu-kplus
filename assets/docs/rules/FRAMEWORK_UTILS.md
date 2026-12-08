@@ -1,6 +1,6 @@
 # 工具类清单
 
-> kdaiy-parent 脚手架提供的所有工具类及使用说明
+> kplus-parent 脚手架提供的所有工具类及使用说明
 
 ## 概述
 
@@ -8,7 +8,7 @@
 
 ---
 
-## common-basic 工具类
+## kplus-common-basic 工具类
 
 ### 字符串工具
 
@@ -143,7 +143,7 @@ MimeTypeUtils.getMimeType(extension)
 
 ---
 
-## common-boot 工具类
+## kplus-common-boot 工具类
 
 ### 安全工具
 
@@ -264,7 +264,7 @@ List<T> list = ExcelUtils.importExcel(file, Class<T>)
 
 ---
 
-## common-captcha 工具类
+## kplus-common-captcha 工具类
 
 | 类名       | 路径                                | 功能           |
 | ---------- | ----------------------------------- | -------------- |
@@ -273,7 +273,7 @@ List<T> list = ExcelUtils.importExcel(file, Class<T>)
 
 ---
 
-## common-oss 工具类
+## kplus-common-oss 工具类
 
 | 类名          | 路径                               | 功能         |
 | ------------- | ---------------------------------- | ------------ |

@@ -52,7 +52,7 @@ kdaiy-kplus/
 | 技术 | 版本 | 用途 |
 |------|------|------|
 | Spring Boot | 2.7.18 | 后端框架 |
-| Java | 8 | 编程语言 |
+| Java | 17 | 编程语言 |
 | MyBatis-Flex | 1.11.4 | ORM框架 |
 | PostgreSQL | 42.7.4 | 数据库 |
 | Hutool | 5.8.18 | 工具库 |
