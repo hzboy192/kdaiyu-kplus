@@ -1,5 +1,6 @@
 package cn.kdaiy.common.boot.core.controller;
 
+import cn.kdaiy.common.basic.utils.secure.AESUtils;
 import cn.kdaiy.common.basic.vo.Response;
 import cn.kdaiy.common.boot.core.entity.SysMenuEntity;
 import cn.kdaiy.common.boot.core.entity.SysUserEntity;
@@ -100,6 +101,12 @@ public class SysLoginController
     {
         String ipAddress = IpUtils.getIpAddr(request);
         log.info("登录请求，ip:{},username:{}", ipAddress, loginBody.getUsername());
+        // 前端密码使用AES加密传输，进入认证前先解密，数据库只保存BCrypt(明文)
+        try {
+            loginBody.setPassword(AESUtils.decrypt(loginBody.getPassword()));
+        } catch (RuntimeException e) {
+            return Response.bizError("用户名或密码错误！");
+        }
         String token = "";
         Cookie[] cookie = request.getCookies();
         if (ArrayUtils.contains(cookie, "uuid")) {

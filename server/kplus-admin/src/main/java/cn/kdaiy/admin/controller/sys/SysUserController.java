@@ -2,6 +2,7 @@ package cn.kdaiy.admin.controller.sys;
 
 import cn.kdaiy.common.basic.enums.BusinessType;
 import cn.kdaiy.common.basic.utils.StringUtils;
+import cn.kdaiy.common.basic.utils.secure.AESUtils;
 import cn.kdaiy.common.basic.vo.Response;
 import cn.kdaiy.common.boot.annotation.Log;
 import cn.kdaiy.common.boot.base.BaseController;
@@ -144,6 +145,7 @@ public class SysUserController extends BaseController
             return error("新增用户'" + user.getUserName() + "'失败，身份证号已存在！");
         }
         user.setCreateBy(getUsername());
+        // 该接口前端提交明文密码，数据库只保存BCrypt(明文)
         user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
         return toAjax(userService.insertUser(user));
     }
@@ -204,7 +206,14 @@ public class SysUserController extends BaseController
     {
         userService.checkUserAllowed(user);
         userService.checkUserDataScope(user.getUserId());
-        user.setPassword(SecurityUtils.encryptPassword(user.getPassword()));
+        // 前端密码使用AES加密传输，数据库只保存BCrypt(明文)
+        String plainPassword;
+        try {
+            plainPassword = AESUtils.decrypt(user.getPassword());
+        } catch (RuntimeException e) {
+            return Response.bizError("密码格式错误！");
+        }
+        user.setPassword(SecurityUtils.encryptPassword(plainPassword));
         return toAjax(userService.resetUserPwd(user.getUserId(), user.getPassword()));
     }
 

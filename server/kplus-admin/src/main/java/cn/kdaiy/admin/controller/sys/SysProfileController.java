@@ -96,6 +96,7 @@ public class SysProfileController extends BaseController
     @PutMapping("/updatePwd")
     public Response<?> updatePwd(String oldPassword, String newPassword)
     {
+        // 该接口前端提交明文密码，数据库只保存BCrypt(明文)
         LoginUser loginUser = getLoginUser();
         String password = loginUser.getPassword();
         if (!SecurityUtils.matchesPassword(oldPassword, password))

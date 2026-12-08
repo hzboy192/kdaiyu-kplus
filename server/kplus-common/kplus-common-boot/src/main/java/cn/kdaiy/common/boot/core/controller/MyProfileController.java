@@ -2,6 +2,7 @@ package cn.kdaiy.common.boot.core.controller;
 
 import cn.kdaiy.common.basic.exception.BizException;
 import cn.kdaiy.common.basic.utils.StringUtils;
+import cn.kdaiy.common.basic.utils.secure.AESUtils;
 import cn.kdaiy.common.basic.vo.Response;
 import cn.kdaiy.common.boot.annotation.Anonymous;
 import cn.kdaiy.common.boot.core.entity.SysUserEntity;
@@ -91,6 +92,12 @@ public class MyProfileController {
     @Anonymous
     public Response<?> resetPasswd(@RequestBody @Valid ChangePasswdBody entity) {
         Asserts.check(StringUtils.isNotEmpty(entity.getUserName()), "用户账号不能为空!");
+        // 前端密码使用AES加密传输，重置前先解密
+        try {
+            entity.setNewPassword(AESUtils.decrypt(entity.getNewPassword()));
+        } catch (RuntimeException e) {
+            return Response.bizError("密码格式错误！");
+        }
         try {
             String key = sysUserService.validateCaptcha(entity.getUserName(), entity.getUuid(), entity.getCode());
             boolean result = sysUserService.resetUserPwd(entity.getUserName(), entity.getNewPassword());

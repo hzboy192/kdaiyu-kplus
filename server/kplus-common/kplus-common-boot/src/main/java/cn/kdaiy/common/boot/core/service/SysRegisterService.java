@@ -51,9 +51,9 @@ public class SysRegisterService
             codeKey = userService.validateCaptcha(registerBody.getUsername(), registerBody.getUuid(), registerBody.getCode());
         }
 
-        validRegister(registerBody);
+        String plainPassword = validRegister(registerBody);
         sysUser.setUserName(registerBody.getUsername());
-        sysUser.setPassword(SecurityUtils.encryptPassword(registerBody.getPassword()));
+        sysUser.setPassword(SecurityUtils.encryptPassword(plainPassword));
         sysUser.setEmail(registerBody.getEMail());
         sysUser.setPhonenumber(registerBody.getTelPhone());
         sysUser.setNickName(registerBody.getNickName());
@@ -74,15 +74,21 @@ public class SysRegisterService
         userService.removeCaptcha(codeKey);
     }
 
-    public void validRegister(RegisterBody registerBody) {
+    public String validRegister(RegisterBody registerBody) {
         SysUserEntity user = new SysUserEntity();
-        String password = AESUtils.decrypt(registerBody.getPassword());
         user.setUserName(registerBody.getUsername());
         if (StringUtils.isEmpty(registerBody.getUsername())) {
             throw new BizException("用户名不能为空！");
         }
         if (StringUtils.isEmpty(registerBody.getPassword())) {
             throw new BizException("用户密码不能为空！");
+        }
+        // 前端密码使用AES加密传输，校验只使用解密后的明文
+        String password;
+        try {
+            password = AESUtils.decrypt(registerBody.getPassword());
+        } catch (RuntimeException e) {
+            throw new BizException("密码格式错误！");
         }
         if (registerBody.getUsername().length() < Constants.USERNAME_MIN_LENGTH
                 || registerBody.getUsername().length() > Constants.USERNAME_MAX_LENGTH) {
@@ -115,6 +121,7 @@ public class SysRegisterService
         if (StringUtils.isNotEmpty(registerBody.getIdCard()) && !userService.checkIdCardUnique(user)) {
             throw new BizException("身份证号已注册！");
         }
+        return password;
     }
 
 

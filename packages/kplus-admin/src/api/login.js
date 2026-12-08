@@ -19,13 +19,16 @@ export function login(data) {
 
 // 注册方法
 export function register(data) {
+  const submitData = Object.assign({}, data)
+  // 密码使用AES加密后传输，与登录保持一致
+  submitData.password = encrypt(submitData.password)
   return request({
     url: '/register',
     headers: {
       isToken: false
     },
     method: 'post',
-    data: data
+    data: submitData
   })
 }
 

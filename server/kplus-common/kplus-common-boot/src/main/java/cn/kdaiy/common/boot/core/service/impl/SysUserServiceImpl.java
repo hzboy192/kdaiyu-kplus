@@ -591,6 +591,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
 
     @Override
     public boolean changePassword(ChangePasswdBody passwdBody) {
+        // 该方法只接收明文密码；前端如使用AES传输，需在Controller入口先解密
         if (StringUtils.hasText(passwdBody.getNewPassword()) && StringUtils.hasText(passwdBody.getConfirmPassword())) {
             if (!passwdBody.getNewPassword().equals(passwdBody.getConfirmPassword())) {
                 return false;
@@ -600,7 +601,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUserEntity
         if (user == null) {
             throw new BizException("用户不存在！");
         }
-        if (SecurityUtils.matchesPassword(passwdBody.getOldPassword(), user.getPassword())) {
+        if (!SecurityUtils.matchesPassword(passwdBody.getOldPassword(), user.getPassword())) {
             throw new BizException("旧密码不正确！");
         }
         user.setPassword(SecurityUtils.encryptPassword(passwdBody.getNewPassword()));
