@@ -12,6 +12,7 @@
     <artifactId>kplus-futures</artifactId>
     <packaging>jar</packaging>
     <name>kplus-futures</name>
+    <description>kplus-futures 业务与后台管理合并部署入口</description>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -20,6 +21,11 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.kdaiy</groupId>
+            <artifactId>kplus-admin-core</artifactId>
         </dependency>
         
         <!-- <dependency> -->

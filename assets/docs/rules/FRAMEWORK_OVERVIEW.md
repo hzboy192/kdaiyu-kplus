@@ -38,8 +38,9 @@ kplus-parent/
 │   ├── kplus-common-pay               # 支付相关
 │   ├── kplus-common-quartz            # 定时任务
 │   └── kplus-common-tools             # 其他通用工具
-├── kplus-admin/                  # 后台管理模块
-├── kplus-futures/                # 业务模块
+├── kplus-admin-core/             # 后台管理核心代码（controller/service/domain）
+├── kplus-admin/                  # 独立后台管理启动模块
+├── kplus-futures/                # 业务 + 合并部署启动模块
 └── assets/                       # 资源文件
 ```
 

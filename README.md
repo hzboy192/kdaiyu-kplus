@@ -29,8 +29,11 @@ Kplus（口袋鱼）是一个面向交易学习者的期货模拟训练系统。
 - 手续费配置
 - 系统运行监控
 
-### 后端服务（kplus-futures）
+### 后端服务（kplus-futures + kplus-admin-core）
 
+- 默认合并部署：一个 `kplus-futures` 进程同时提供业务接口和后台管理接口
+- 后台管理核心代码位于 `kplus-admin-core`
+- 需要独立部署管理端时，可单独启动 `kplus-admin`
 - 用户训练记录的创建、查询与删除
 - 开仓 / 平仓交易记录管理
 - 资金账户与盈亏、手续费计算
@@ -68,7 +71,9 @@ kdaiy-kplus/
 │   ├── kplus-admin/            # 管理后台
 │   └── components/             # 共享组件库
 ├── server/                     # 后端服务
-│   └── kplus-futures/          # 期货业务模块
+│   ├── kplus-admin-core/       # 后台管理核心代码
+│   ├── kplus-admin/            # 独立管理端启动模块
+│   └── kplus-futures/          # 合并部署入口（业务 + 管理）
 ├── assets/docs/                # 文档
 │   └── rules/                  # 开发规则（前端 / 后端 / 业务）
 ├── AGENTS.md                   # 开发指南
@@ -98,16 +103,20 @@ pnpm admin:run
 ```
 
 ```bash
-# 启动后端服务
+# 启动合并后端（业务 + 管理，默认）
 cd server && mvn spring-boot:run -pl kplus-futures
+
+# 或单独启动管理端
+cd server && mvn spring-boot:run -pl kplus-admin
 ```
 
 数据库连接与启动配置分别位于：
 
 | 配置 | 位置 |
 |------|------|
-| 启动配置 | `server/kplus-futures/src/main/resources/bootstrap.yaml` |
-| 数据源配置 | `server/kplus-futures/src/main/resources/application-ds.yaml` |
+| 合并后端启动配置 | `server/kplus-futures/src/main/resources/bootstrap.yaml` |
+| 合并后端数据源配置 | `server/kplus-futures/src/main/resources/application-ds.yaml` |
+| 独立管理端数据源配置 | `server/kplus-admin/src/main/resources/application-ds.yaml` |
 | 前端环境变量 | `packages/kplus-web/.env`、`.env.prod` |
 
 后端敏感配置不随仓库分发：本地开发请复制 `application-dev.yaml.example` 为 `application-dev.yaml` 并填入自己的配置（该文件已被忽略）；生产环境通过环境变量注入：

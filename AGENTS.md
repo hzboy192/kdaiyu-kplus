@@ -35,8 +35,10 @@ read assets/docs/rules/INDEX.md
 | 项目 | 路径 | 类型 |
 |------|------|------|
 | kplus-web | `packages/kplus-web` | 业务前端（K线训练） |
-| kplus-admin | `packages/kplus-admin` | 管理后台 |
-| kplus-futures | `server/kplus-futures` | 后端服务 |
+| kplus-admin（前端） | `packages/kplus-admin` | 管理后台 |
+| kplus-admin-core | `server/kplus-admin-core` | 后台管理核心库（controller/service/domain） |
+| kplus-admin（后端） | `server/kplus-admin` | 独立管理端启动模块 |
+| kplus-futures | `server/kplus-futures` | 合并后端（业务 + 管理） |
 
 ### 技术栈
 
@@ -56,7 +58,8 @@ pnpm admin:run      # 管理端
 pnpm all:build      # 构建
 
 # 后端
-cd server && mvn spring-boot:run -pl kplus-futures
+cd server && mvn spring-boot:run -pl kplus-futures   # 合并后端（业务 + 管理）
+cd server && mvn spring-boot:run -pl kplus-admin     # 独立管理端
 cd server && mvn clean package -DskipTests
 ```
 

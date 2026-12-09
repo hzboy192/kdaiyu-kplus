@@ -11,7 +11,7 @@
     <artifactId>kplus-admin</artifactId>
     <name>kplus-admin</name>
     <packaging>jar</packaging>
-    <description>kplus-admin</description>
+    <description>kplus-admin 独立后台管理启动模块</description>
     <url/>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -24,6 +24,10 @@
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.kdaiy</groupId>
+            <artifactId>kplus-admin-core</artifactId>
         </dependency>
         <dependency>
             <groupId>cn.kdaiy</groupId>

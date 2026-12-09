@@ -696,7 +696,7 @@ kplus-common-oss      <!-- 文件存储 -->
 kplus-common-quartz   <!-- 定时任务 -->
 ```
 
-> 管理后台相关功能（用户、角色、菜单、日志等）已合并到 `kplus-admin` 模块，公共模块不再提供 `common-admin`。
+> 管理后台相关功能（用户、角色、菜单、日志等）的核心代码位于 `kplus-admin-core` 模块，公共模块不再提供 `common-admin`。`kplus-admin` 是独立管理端启动模块，`kplus-futures` 默认依赖 `kplus-admin-core` 进行合并部署。
 
 ---
 

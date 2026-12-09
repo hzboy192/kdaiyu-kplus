@@ -29,8 +29,9 @@ kplus-parent (根项目)
 │   ├── kplus-common-pay        # 支付相关
 │   ├── kplus-common-quartz     # 定时任务
 │   └── kplus-common-tools      # 其他通用工具
-├── kplus-admin           # 后台管理模块，整合了common模块和Admin管理，提供后台管理功能。
-├── kplus-futures         # 业务模块，包含业务逻辑和数据访问层。
+├── kplus-admin-core      # 后台管理功能核心代码（controller/service/domain），供独立管理端和合并部署复用。
+├── kplus-admin           # 独立后台管理启动模块，依赖 kplus-admin-core。
+├── kplus-futures         # 合并部署入口，包含业务逻辑，并通过依赖 kplus-admin-core 同时提供后台管理接口。
 ├── assets                # 项目相关资源文件，如sql文件、工具配置文件、项目文档等。
 ├── pom.xml               # 父 POM，管理所有子模块和公共依赖
 └── README.md             # 项目根说明
@@ -57,20 +58,29 @@ kplus-parent (根项目)
     *   安装 Maven 3.6+。
     *   安装并配置好 PostgreSQL 或 MySQL 数据库。
 2.  **配置**:
-    *   在 `kplus-admin/src/main/resources` 目录下，根据你的环境修改 `bootstrap.yaml` 配置文件，特别是数据库连接信息。
+    *   合并部署时，在 `kplus-futures/src/main/resources` 目录下修改 `application-dev.yaml`、`application-ds.yaml` 等配置。
+    *   独立管理端部署时，在 `kplus-admin/src/main/resources` 目录下修改对应配置。
 3.  **构建**:
     *   在项目根目录 `kplus-parent` 下打开终端，执行 Maven 命令进行构建：
         ```shell
         mvn clean install
         ```
-4.  **运行**:
-    *   构建完成后，进入 `kplus-parent/kplus-admin/target/release` 目录。
-    *   执行提供的启动脚本：
+    *   只构建合并部署包：
         ```shell
-        ./run.sh start
+        mvn -pl kplus-futures -am clean package -DskipTests
         ```
+    *   只构建独立管理端：
+        ```shell
+        mvn -pl kplus-admin -am clean package -DskipTests
+        ```
+4.  **运行**:
+    *   合并部署：进入 `kplus-parent/kplus-futures/target/release` 目录，执行 `./run.sh start`，只需启动一个应用。
+    *   独立管理端：进入 `kplus-parent/kplus-admin/target/release` 目录，执行 `./run.sh start`。
+    *   后续需要拆分部署时，分别启动 `kplus-admin` 和 `kplus-futures` 两个 release 包即可。
     *   停止或重启应用可以使用：
         ```shell
         ./run.sh stop
         ./run.sh restart
         ```
+
+> 合并部署默认使用本地文件存储，目录为 `/uploadFiles/kplus-admin`；独立管理端当前仍使用 MinIO。切换部署方式时，注意同步本地文件目录或迁移对象存储中的历史文件。

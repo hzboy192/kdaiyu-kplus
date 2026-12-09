@@ -93,6 +93,16 @@ Common-Basic [基础设施](./COMMON_BASIC_INFRASTRUCTURE.md) 模块提供了大
 
 ### 模块详细说明请参考 [MODULE_REFERENCE.md](./MODULE_REFERENCE.md)
 
+## 部署模块
+
+| 模块 | 说明 |
+| --- | --- |
+| `kplus-admin-core` | 后台管理核心代码（controller/service/domain），不包含启动类和配置文件 |
+| `kplus-admin` | 独立后台管理启动模块，依赖 `kplus-admin-core` |
+| `kplus-futures` | 业务 + 合并部署启动模块，依赖 `kplus-admin-core`，一个进程同时提供业务和后台接口 |
+
+合并部署时构建并启动 `kplus-futures`；需要拆分部署时，分别构建并启动 `kplus-admin` 和 `kplus-futures`。
+
 ## 项目结构
 
 ```

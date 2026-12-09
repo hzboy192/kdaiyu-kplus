@@ -15,6 +15,7 @@
 
     <modules>
         <module>kplus-common</module>
+        <module>kplus-admin-core</module>
         <module>kplus-admin</module>
         <module>kplus-futures</module>
     </modules>
@@ -341,6 +342,12 @@
             <dependency>
                 <groupId>cn.kdaiy</groupId>
                 <artifactId>kplus-common-tools</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.kdaiy</groupId>
+                <artifactId>kplus-admin-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

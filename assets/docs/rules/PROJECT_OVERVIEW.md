@@ -15,7 +15,9 @@ kdaiy-kplus/
 │   ├── kplus-admin/            # 管理后台
 │   └── components/             # 共享组件库
 ├── server/                      # 后端服务
-│   └── kplus-futures/          # 期货业务模块
+│   ├── kplus-admin-core/        # 后台管理功能核心代码（controller/service/domain）
+│   ├── kplus-admin/             # 独立后台管理启动模块
+│   └── kplus-futures/          # 业务 + 合并部署启动模块
 │       └── src/main/java/cn/kdaiy/future/
 │           ├── controller/     # API控制器
 │           ├── service/        # 业务服务
@@ -79,14 +81,18 @@ kdaiy-kplus/
   - 平仓收益
   - 收益率
 
-### 2. 管理后台模块 (kplus-admin)
+### 2. 管理后台模块 (kplus-admin-core / kplus-admin)
 
+- **kplus-admin-core**：后台管理核心代码（用户、角色、菜单、监控等 controller/service/domain）
+- **kplus-admin**：独立后台管理启动模块，依赖 kplus-admin-core
+- **合并部署**：kplus-futures 依赖 kplus-admin-core，启动一个进程即可同时提供业务和后台接口
 - **用户管理**：用户注册、登录、权限管理
 - **数据管理**：期货商品信息、K线数据管理
 - **监控面板**：系统运行状态监控
 
 ### 3. 后端服务模块 (kplus-futures)
 
+- **合并部署入口**：默认包含业务接口和后台管理接口
 - **用户训练记录**：训练创建、查询、删除
 - **交易记录**：开仓/平仓记录管理
 - **资金账户**：账户管理、资金计算
@@ -127,7 +133,8 @@ pnpm web:run        # 运行业务端
 pnpm all:build      # 构建所有前端
 
 # 后端开发
-cd server && mvn spring-boot:run -pl kplus-futures  # 运行后端
+cd server && mvn spring-boot:run -pl kplus-futures  # 运行合并后端（业务 + 管理）
+cd server && mvn spring-boot:run -pl kplus-admin    # 运行独立管理端
 cd server && mvn clean package -DskipTests          # 构建后端
 ```
 
